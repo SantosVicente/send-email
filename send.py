@@ -8,7 +8,7 @@ ARQUIVO_CSV = 'projetos.csv' #suba um csv com esse nome
 COLUNA_EMAIL = 'E-mail:'
 COLUNA_NOME = 'Autor de contato:'
 COLUNA_PROJETO = 'Título do projeto:'
-COLUNA_DIA = 'Dia da Apresentação:'
+COLUNA_DIA = 'Data:'
 SMTP_SERVER = 'smtp.gmail.com'
 SMTP_PORT = 587
 
@@ -40,20 +40,30 @@ def enviar_emails(email_remetente, senha_remetente):
 
                         msg = EmailMessage()
                         
-                        msg.set_content(
-                            f"Olá, {destinatario_nome}!\n\n"
-                            f"Tudo bem?\n\n"
-                            f"Este é um e-mail de confirmação sobre a sua apresentação na Mostra de Projetos.\n\n"
-                            f"Dados do seu projeto:\n"
-                            f" - Título: {projeto_titulo}\n"
-                            f" - Dia da Apresentação: {dia_apresentacao}/11/2025\n\n"
-                            f"Qualquer dúvida, entre em contato.\n\n"
-                            f"Atenciosamente,\n"
-                            f"Organização da Mostra",
-                            charset='utf-8' 
-                        )
+                        corpo_email = f"""Olá, {destinatario_nome}!
 
-                        msg['Subject'] = f"Confirmação: Apresentação do Projeto '{projeto_titulo}'"
+Tudo bem?
+
+Este é um e-mail de confirmação sobre a sua participação na Mostra de Projetos.
+
+Dados do projeto:
+
+Título: {projeto_titulo}
+
+Dia da Apresentação: {dia_apresentacao}
+Todas as apresentações serão feitas no prédio do novo restaurante do campus. Solicitamos que visitem o local para verificar as instalações e montagem dos protótipos ou exposição dos banners.
+As apresentações do dia 25/11 serão das 14h às 18h
+As apresentações dos dias 26 e 27/11 serão das 9h às 17h.
+Caso haja apresentação de protótipos, não será necessário o uso de banner.
+No entanto, caso o banner ainda seja desejado, utilize o modelo elaborado para a Mostra: https://docs.google.com/presentation/d/1iNWFP3yJQ9uO4_LL4Wlinpd5dVJM0wYz/edit?usp=sharing&ouid=105335526010367035354&rtpof=true&sd=true
+
+Atenciosamente,
+Organização da Mostra de Projetos
+"""
+                        
+                        msg.set_content(corpo_email, charset='utf-8')
+
+                        msg['Subject'] = "Confirmação de Apresentação – Mostra de Projetos"
                         msg['From'] = email_remetente
                         msg['To'] = destinatario_email
 
@@ -66,6 +76,7 @@ def enviar_emails(email_remetente, senha_remetente):
                         print(f"ERRO ao enviar para {destinatario_email}: {e}")
                     except KeyError as e:
                         print(f"ERRO: Coluna {e} não encontrada no CSV. Verifique os nomes das colunas.")
+                        print(f"Colunas esperadas: {COLUNA_EMAIL}, {COLUNA_NOME}, {COLUNA_PROJETO}, {COLUNA_DIA}")
                         break 
                 
                 print(f"\nOperação concluída. Total de e-mails enviados: {contador}")
